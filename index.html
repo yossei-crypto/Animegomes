@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gomes Animes — Cenas Engraçadas de Anime</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Groteens:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--card:#16162a;
+--purple:#8b5cf6;--pink:#ec4899;--cyan:#06b6d4;--green:#10b981;
+--yellow:#f59e0b;--red:#ef4444;--orange:#f97316;
+--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+--border:rgba(139,92,246,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--pink));border-radius:4px}
+
+/* Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:12px 0;transition:all .4s}
+.navbar.scrolled{background:rgba(10,10,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:8px 0}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--purple),var(--pink));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;letter-spacing:-1px}
+.logo-text{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--purple),var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{color:var(--text2);text-decoration:none;padding:8px 16px;border-radius:10px;font-size:14px;font-weight:500;transition:all .3s}
+.nav-link:hover{color:#fff;background:rgba(139,92,246,0.1)}
+.nav-link.active{color:var(--purple);background:rgba(139,92,246,0.1)}
+.nav-ig{display:flex;align-items:center;gap:6px;padding:8px 16px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;text-decoration:none;border-radius:10px;font-size:13px;font-weight:600;transition:transform .3s}
+.nav-ig:hover{transform:scale(1.05)}
+.nav-stats{display:flex;align-items:center;gap:16px;margin-left:8px}
+.nav-stat{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text3)}
+.nav-stat span{color:var(--yellow);font-weight:700}
+.menu-btn{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.menu-btn div{width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,15,0.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:20px;font-weight:600;padding:12px 32px;border-radius:12px;transition:all .3s}
+.mobile-menu a:hover{background:rgba(139,92,246,0.15);color:var(--purple)}
+.close-menu{position:absolute;top:24px;right:24px;font-size:28px;color:var(--text);cursor:pointer;background:none;border:none}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:120px 24px 80px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(139,92,246,0.12),transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(236,72,153,0.08),transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(6,182,212,0.05),transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(139,92,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;text-align:center;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:50px;font-size:13px;color:var(--purple);font-weight:500;margin-bottom:32px}
+.hero-badge .dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse2 2s infinite}
+.hero-title{font-size:clamp(40px,8vw,80px);font-weight:900;line-height:1.05;margin-bottom:24px;letter-spacing:-2px}
+.hero-title .gr1{background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-title .gr2{background:linear-gradient(135deg,var(--purple),var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:18px;color:var(--text2);max-width:600px;margin:0 auto 40px;line-height:1.8}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,92,246,0.4)}
+.btn-secondary{padding:14px 32px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.3);color:var(--purple);border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{background:rgba(139,92,246,0.2);transform:translateY(-2px)}
+.hero-counters{display:flex;justify-content:center;gap:48px;margin-top:64px;flex-wrap:wrap}
+.hero-counter{text-align:center}
+.hero-counter .num{font-size:36px;font-weight:800;background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-counter .lbl{font-size:13px;color:var(--text3);margin-top:4px}
+
+/* Floating emojis */
+.float-emoji{position:absolute;font-size:32px;opacity:0.15;animation:floatE 20s infinite linear}
+@keyframes floatE{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:0.15}90%{opacity:0.15}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+
+/* Stats Bar */
+.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0;overflow:hidden}
+.stats-scroll{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;max-width:1400px;margin:0 auto;padding:0 24px}
+.stat-item{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.stat-info{display:flex;flex-direction:column}
+.stat-num{font-size:20px;font-weight:800;color:#fff}
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+
+/* Controls */
+.controls{max-width:1400px;margin:0 auto;padding:40px 24px 0;position:relative}
+.controls-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px}
+.section-title{font-size:28px;font-weight:800;display:flex;align-items:center;gap:12px}
+.search-box{position:relative;width:100%;max-width:500px}
+.search-box input{width:100%;padding:12px 16px 12px 44px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:#fff;font-size:14px;outline:none;transition:all .3s}
+.search-box input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,0.1)}
+.search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3)}
+.search-box .clear-search{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{padding:8px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:50px;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;transition:all .3s;white-space:nowrap}
+.filter-btn:hover{border-color:var(--purple);color:var(--purple)}
+.filter-btn.active{background:linear-gradient(135deg,var(--purple),var(--pink));border-color:transparent;color:#fff}
+.view-toggle{display:flex;gap:4px;background:var(--bg2);border-radius:10px;padding:4px}
+.view-btn{padding:8px 12px;background:none;border:none;color:var(--text3);cursor:pointer;border-radius:8px;transition:all .3s;font-size:16px}
+.view-btn.active{background:var(--bg3);color:var(--purple)}
+.sort-select{padding:10px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;outline:none;cursor:pointer}
+.results-info{font-size:13px;color:var(--text3);margin-bottom:16px}
+
+/* Grid */
+.anime-grid{max-width:1400px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.anime-grid.list-view{grid-template-columns:1fr;max-width:800px}
+
+/* Cards */
+.anime-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .4s cubic-bezier(0.4,0,0.2,1);cursor:pointer;position:relative}
+.anime-card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,0.3);box-shadow:0 12px 40px rgba(139,92,246,0.15)}
+.card-media{position:relative;width:100%;padding-top:56.25%;overflow:hidden;background:var(--bg3)}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.anime-card:hover .card-media img{transform:scale(1.05)}
+.card-media .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);opacity:0;transition:opacity .3s}
+.anime-card:hover .play-overlay{opacity:1}
+.play-icon{width:56px;height:56px;background:rgba(139,92,246,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;backdrop-filter:blur(4px)}
+.card-badge{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.5px}
+.card-rating{position:absolute;top:12px;right:12px;padding:4px 10px;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);border-radius:8px;font-size:12px;color:var(--yellow);display:flex;align-items:center;gap:4px}
+.card-body{padding:16px}
+.card-anime-name{font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.card-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-desc{font-size:13px;color:var(--text2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.card-tag{padding:3px 10px;background:rgba(139,92,246,0.08);border-radius:6px;font-size:11px;color:var(--text3);font-weight:500}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.card-reactions{display:flex;gap:2px}
+.reaction-btn{background:none;border:none;padding:4px 6px;font-size:16px;cursor:pointer;border-radius:6px;transition:all .2s;opacity:0.6}
+.reaction-btn:hover{opacity:1;transform:scale(1.2);background:rgba(255,255,255,0.05)}
+.reaction-btn.reacted{opacity:1;transform:scale(1.1)}
+.reaction-count{font-size:11px;color:var(--text3)}
+.card-actions{display:flex;gap:4px}
+.action-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:var(--text3);cursor:pointer;border-radius:8px;font-size:14px;transition:all .2s}
+.action-btn:hover{color:var(--purple);background:rgba(139,92,246,0.1)}
+.action-btn.fav-active{color:var(--red)}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal-content{background:var(--bg2);border:1px solid var(--border);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;background:rgba(255,255,255,0.1);border:none;color:#fff;font-size:20px;cursor:pointer;border-radius:10px;z-index:10;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(239,68,68,0.3);color:var(--red)}
+.modal-media{width:100%;aspect-ratio:16/9;background:#000;border-radius:20px 20px 0 0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.modal-media img{width:100%;height:100%;object-fit:contain}
+.modal-body{padding:24px}
+.modal-anime{font-size:12px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.modal-title{font-size:24px;font-weight:800;margin-bottom:12px}
+.modal-desc{color:var(--text2);line-height:1.8;margin-bottom:20px}
+.modal-context{background:var(--bg3);border-radius:12px;padding:16px;margin-bottom:20px;border-left:3px solid var(--purple)}
+.modal-context h4{font-size:13px;font-weight:700;color:var(--purple);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.modal-context p{font-size:14px;color:var(--text2);line-height:1.7}
+.modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.modal-tag{padding:6px 14px;background:rgba(139,92,246,0.1);border-radius:8px;font-size:12px;color:var(--purple);font-weight:500}
+.modal-reactions{display:flex;gap:8px;flex-wrap:wrap}
+.modal-reaction{display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all .3s;font-size:14px}
+.modal-reaction:hover{border-color:var(--purple);background:rgba(139,92,246,0.1)}
+.modal-reaction.active{border-color:var(--purple);background:rgba(139,92,246,0.15)}
+.modal-reaction span{font-size:20px}
+.modal-reaction small{color:var(--text3);font-size:12px}
+
+/* Top Animes Section */
+.top-section{max-width:1400px;margin:0 auto;padding:60px 24px}
+.top-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:24px}
+.top-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all .3s}
+.top-card:hover{border-color:var(--purple);transform:translateY(-2px)}
+.top-emoji{font-size:48px;margin-bottom:12px}
+.top-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.top-count{font-size:12px;color:var(--text3)}
+.top-bar{width:100%;height:4px;background:var(--bg3);border-radius:2px;margin-top:8px;overflow:hidden}
+.top-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--pink))}
+
+/* CTA */
+.cta-section{padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(236,72,153,0.05))}
+.cta-content{position:relative;max-width:600px;margin:0 auto}
+.cta-title{font-size:32px;font-weight:800;margin-bottom:16px}
+.cta-desc{color:var(--text2);margin-bottom:32px}
+.cta-ig{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;text-decoration:none;border-radius:14px;font-size:16px;font-weight:700;transition:all .3s}
+.cta-ig:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(131,58,180,0.4)}
+
+/* Footer */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 24px 24px}
+.footer-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px}
+.footer-col h4{font-size:14px;font-weight:700;margin-bottom:16px;color:#fff}
+.footer-col a{display:block;color:var(--text3);text-decoration:none;font-size:13px;padding:4px 0;transition:color .3s}
+.footer-col a:hover{color:var(--purple)}
+.footer-bottom{max-width:1400px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:13px;color:var(--text3)}
+.footer-ig{display:inline-flex;align-items:center;gap:6px;color:var(--pink);text-decoration:none;font-weight:600;font-size:13px;transition:all .3s}
+.footer-ig:hover{color:#fff}
+
+/* Back to top */
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;color:#fff;border-radius:12px;font-size:18px;cursor:pointer;opacity:0;visibility:hidden;transition:all .3s;z-index:100;display:flex;align-items:center;justify-content:center}
+.back-top.show{opacity:1;visibility:visible}
+.back-top:hover{transform:translateY(-3px)}
+
+/* No results */
+.no-results{grid-column:1/-1;text-align:center;padding:80px 24px}
+.no-results .emoji{font-size:64px;margin-bottom:16px}
+.no-results h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.no-results p{color:var(--text3)}
+
+/* Animations */
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:0.4}}
+.fade-in{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(0.4,0,0.2,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Toast */
+.toast{position:fixed;bottom:80px;right:24px;padding:12px 24px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;color:#fff;font-size:14px;z-index:3000;transform:translateX(200%);transition:transform .4s;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateX(0)}
+
+/* Loading */
+.loading-skeleton{background:linear-gradient(90deg,var(--bg3) 25%,rgba(139,92,246,0.05) 50%,var(--bg3) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:12px;min-height:300px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Responsive */
+@media(max-width:768px){
+.nav-links,.nav-stats{display:none}
+.menu-btn{display:flex}
+.hero-counters{gap:24px}
+.hero-counter .num{font-size:28px}
+.anime-grid{grid-template-columns:1fr}
+.stats-scroll{gap:24px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:0 24px}
+.controls-header{flex-direction:column;align-items:stretch}
+.top-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.hero-title{font-size:32px;letter-spacing:-1px}
+.hero-actions{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+<div class="nav-inner">
+<a href="#" class="nav-logo">
+<div class="logo-icon">GA</div>
+<div>
+<div class="logo-text">Gomes Animes</div>
+<div class="logo-sub">Cenas Engraçadas</div>
+</div>
+</a>
+<div class="nav-links">
+<a href="#collection" class="nav-link active">Coleção</a>
+<a href="#top-animes" class="nav-link">Top Animes</a>
+<a href="#cta" class="nav-link">Sobre</a>
+<a href="https://www.instagram.com/cybernmap" target="_blank" class="nav-ig">📸 @cybernmap</a>
+</div>
+<div class="nav-stats">
+<div class="nav-stat">❤️ <span id="totalFavs">0</span></div>
+<div class="nav-stat">😂 <span id="totalReacts">0</span></div>
+</div>
+<div class="menu-btn" onclick="toggleMobileMenu()">
+<div></div><div></div><div></div>
+</div>
+</div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+<button class="close-menu" onclick="toggleMobileMenu()">✕</button>
+<a href="#collection" onclick="toggleMobileMenu()">🎬 Coleção</a>
+<a href="#top-animes" onclick="toggleMobileMenu()">🏆 Top Animes</a>
+<a href="#cta" onclick="toggleMobileMenu()">ℹ️ Sobre</a>
+<a href="https://www.instagram.com/cybernmap" target="_blank" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;border-radius:12px">📸 @cybernmap</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-grid"></div>
+<div id="floatingEmojis"></div>
+<div class="hero-content fade-in">
+<div class="hero-badge"><span class="dot"></span> A maior coleção de humor anime</div>
+<h1 class="hero-title">
+<span class="gr1">As Cenas Mais</span><br>
+<span class="gr2">Engraçadas do Anime</span>
+</h1>
+<p class="hero-desc">Explore nossa coleção curada com os momentos mais hilários de mais de 30 animes. Ria, reaja e compartilhe!</p>
+<div class="hero-actions">
+<a href="#collection" class="btn-primary">🎬 Explorar Cenas</a>
+<a href="https://www.instagram.com/cybernmap" target="_blank" class="btn-secondary">📸 Seguir @cybernmap</a>
+</div>
+<div class="hero-counters">
+<div class="hero-counter"><div class="num" data-count="150">0</div><div class="lbl">Cenas Engraçadas</div></div>
+<div class="hero-counter"><div class="num" data-count="35">0</div><div class="lbl">Animes</div></div>
+<div class="hero-counter"><div class="num" data-count="5000">0</div><div class="lbl">Risadas</div></div>
+<div class="hero-counter"><div class="num" data-count="100">0</div><div class="lbl">% Grátis</div></div>
+</div>
+</div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+<div class="stats-scroll">
+<div class="stat-item"><div class="stat-icon" style="background:rgba(239,68,68,0.1)">🔥</div><div class="stat-info"><div class="stat-num">Naruto</div><div class="stat-label">Mais Popular</div></div></div>
+<div class="stat-item"><div class="stat-icon" style="background:rgba(245,158,11,0.1)">⭐</div><div class="stat-info"><div class="stat-num">Gintama</div><div class="stat-label">Mais Engraçado</div></div></div>
+<div class="stat-item"><div class="stat-icon" style="background:rgba(16,185,129,0.1)">📈</div><div class="stat-info"><div class="stat-num">Spy x Family</div><div class="stat-label">Em Alta</div></div></div>
+<div class="stat-item"><div class="stat-icon" style="background:rgba(139,92,246,0.1)">💎</div><div class="stat-info"><div class="stat-num">KonoSuba</div><div class="stat-label">Clássico</div></div></div>
+<div class="stat-item"><div class="stat-icon" style="background:rgba(236,72,153,0.1)">🆕</div><div class="stat-info"><div class="stat-num">Atualizado</div><div class="stat-label">Semanalmente</div></div></div>
+</div>
+</div>
+
+<!-- Controls & Collection -->
+<section id="collection">
+<div class="controls">
+<div class="controls-header">
+<h2 class="section-title">🎬 Coleção Completa</h2>
+<div style="display:flex;gap:8px;align-items:center">
+<div class="search-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input type="text" id="searchInput" placeholder="Buscar cenas, animes, tags...">
+<button class="clear-search" id="clearSearch" onclick="clearSearch()">✕</button>
+</div>
+<select class="sort-select" id="sortSelect" onchange="renderCards()">
+<option value="default">Ordenar por</option>
+<option value="rating">⭐ Maior Nota</option>
+<option value="name">🔤 A-Z</option>
+<option value="anime">📺 Por Anime</option>
+<option value="reactions">😂 Mais Reações</option>
+</select>
+</div>
+</div>
+<div class="filters" id="filtersContainer"></div>
+<div class="results-info" id="resultsInfo"></div>
+</div>
+<div class="anime-grid" id="animeGrid"></div>
+</section>
+
+<!-- Top Animes -->
+<section id="top-animes" class="top-section fade-in">
+<h2 class="section-title">🏆 Top Animes Mais Engraçados</h2>
+<div class="top-grid" id="topGrid"></div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+<div class="cta-bg"></div>
+<div class="cta-content fade-in">
+<h2 class="cta-title">Curtiu o conteúdo? 😄</h2>
+<p class="cta-desc">Siga o criador do Gomes Animes no Instagram para mais conteúdo de anime, memes e humor!</p>
+<a href="https://www.instagram.com/cybernmap" target="_blank" class="cta-ig">📸 Seguir @cybernmap no Instagram</a>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="footer-inner">
+<div class="footer-col">
+<h4>Gomes Animes</h4>
+<p style="font-size:13px;color:var(--text3);line-height:1.7">A maior coleção de cenas engraçadas de anime da internet. Curado por <a href="https://www.instagram.com/cybernmap" target="_blank" style="color:var(--purple);display:inline">@cybernmap</a></p>
+</div>
+<div class="footer-col">
+<h4>Categorias</h4>
+<a href="#" onclick="filterByAnime('Naruto')">Naruto</a>
+<a href="#" onclick="filterByAnime('One Piece')">One Piece</a>
+<a href="#" onclick="filterByAnime('Dragon Ball')">Dragon Ball</a>
+<a href="#" onclick="filterByAnime('Gintama')">Gintama</a>
+<a href="#" onclick="filterByAnime('KonoSuba')">KonoSuba</a>
+</div>
+<div class="footer-col">
+<h4>Mais Animes</h4>
+<a href="#" onclick="filterByAnime('Spy x Family')">Spy x Family</a>
+<a href="#" onclick="filterByAnime('Jujutsu Kaisen')">Jujutsu Kaisen</a>
+<a href="#" onclick="filterByAnime('One Punch Man')">One Punch Man</a>
+<a href="#" onclick="filterByAnime('Demon Slayer')">Demon Slayer</a>
+<a href="#" onclick="filterByAnime('Attack on Titan')">Attack on Titan</a>
+</div>
+<div class="footer-col">
+<h4>Redes Sociais</h4>
+<a href="https://www.instagram.com/cybernmap" target="_blank">📸 Instagram</a>
+<a href="https://www.instagram.com/cybernmap" target="_blank">💬 DM no Insta</a>
+<a href="#">🌐 Gomes Animes</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 Gomes Animes — Todos os direitos reservados</p>
+<a href="https://www.instagram.com/cybernmap" target="_blank" class="footer-ig">Desenvolvido com ❤️ por 📸 @cybernmap</a>
+</div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<div class="modal-media" id="modalMedia"></div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<script>
+// ===== MASSIVE ANIME DATABASE =====
+const animeDB = [
+// ===== NARUTO =====
+{id:1,anime:"Naruto",title:"Naruto beija Sasuke acidentalmente",desc:"O momento icônico em que Naruto tropeça e acaba beijando Sasuke na frente de toda a turma. A reação de todos é impagável!",context:"Episódio 3 - Na academia ninja, quando todos estão se apresentando. Um aluno empurra Naruto que cai direto nos lábios do Sasuke.",tags:["beijo","clássico","meme","academia"],rating:9.8,reactions:{laugh:842,dead:623,cry:156,fire:445},color:"#f97316",img:"https://i.pinimg.com/736x/65/b2/ab/65b2ab1b0e4f3e3b9e3c11e4f6e1c7c3.jpg"},
+{id:2,anime:"Naruto",title:"Sexy Jutsu do Naruto no Hokage",desc:"Naruto usa o Sexy Jutsu no Terceiro Hokage e o faz sangrar pelo nariz. O jutsu mais perigoso de Konoha!",context:"Naruto cria um jutsu transformando-se em uma mulher nua para derrotar inimigos — e funciona até contra o Hokage mais forte da vila.",tags:["sexy jutsu","hokage","nosebleed","lendário"],rating:9.5,reactions:{laugh:756,dead:512,cry:89,fire:634},color:"#f97316",img:"https://i.pinimg.com/736x/8b/29/05/8b2905d22b5d43f9e0c34a3f8c9c7e3f.jpg"},
+{id:3,anime:"Naruto",title:"Rock Lee bêbado destruindo tudo",desc:"Rock Lee bebe saquê por engano e ativa o 'Punho Bêbado', ficando absolutamente invencível e hilário ao mesmo tempo!",context:"Na missão para proteger um líder, Rock Lee acidentalmente bebe álcool e se torna um lutador imprevisível e extremamente forte.",tags:["rock lee","bêbado","luta","hilário"],rating:9.7,reactions:{laugh:923,dead:701,cry:234,fire:567},color:"#f97316",img:"https://i.pinimg.com/736x/f3/a5/c2/f3a5c2b8e9d8e4f6a5c2b8e9d8e4f6a5.jpg"},
+{id:4,anime:"Naruto",title:"Kakashi lendo Icha Icha Paradise",desc:"Kakashi chega atrasado E AINDA fica lendo livro adulto enquanto luta. A indiferença suprema!",context:"Kakashi aparece horas atrasado para encontrar seu time, com desculpas absurdas como 'me perdi no caminho da vida', enquanto lê romance proibido.",tags:["kakashi","livro","atrasado","sensei"],rating:9.3,reactions:{laugh:645,dead:389,cry:102,fire:478},color:"#f97316",img:"https://i.pinimg.com/736x/aa/bb/cc/aabbccddeeff0011223344556677.jpg"},
+{id:5,anime:"Naruto",title:"Naruto Rasengan no papel higiênico",desc:"Naruto tenta melhorar o Rasengan e acaba estourando o papel higiênico — treino ninja de elite!",context:"Durante o treinamento do Rasengan, Naruto tenta concentrar chakra em uma bola usando balões de água e bolas de borracha com resultados desastrosos.",tags:["rasengan","treino","destruição","engraçado"],rating:8.9,reactions:{laugh:534,dead:312,cry:78,fire:289},color:"#f97316",img:"https://i.pinimg.com/originals/a1/b2/c3/a1b2c3d4e5f6a1b2c3d4e5f6.jpg"},
+{id:6,anime:"Naruto",title:"Gai e Lee no pôr do sol abraçados",desc:"O abraço épico entre Gai-sensei e Rock Lee com pôr do sol e ondas aparecendo do nada. JUVENTUDE!",context:"Toda vez que Gai e Lee têm um momento emocional, uma cena de pôr do sol na praia aparece magicamente atrás deles com ondas quebrando.",tags:["gai","lee","juventude","pôr do sol","meme"],rating:9.4,reactions:{laugh:712,dead:534,cry:345,fire:423},color:"#f97316",img:"https://i.pinimg.com/originals/d4/e5/f6/d4e5f6a1b2c3d4e5f6a1b2c3.jpg"},
+{id:7,anime:"Naruto",title:"As desculpas de Kakashi para chegar atrasado",desc:"'Eu me perdi no caminho da vida' — Kakashi tem uma desculpa pior que a outra cada vez que chega 3 horas atrasado.",context:"Kakashi é famoso por chegar absurdamente atrasado e dar desculpas ridículas como 'um gato preto cruzou meu caminho' e 'ajudei uma velhinha'.",tags:["kakashi","atrasado","desculpas","clássico"],rating:9.1,reactions:{laugh:601,dead:445,cry:112,fire:356},color:"#f97316",img:""},
+{id:8,anime:"Naruto",title:"Konohamaru aprendendo Sexy Jutsu",desc:"Naruto ensinando Konohamaru, neto do Hokage, a fazer o Sexy Jutsu. Iruka quase morre de vergonha!",context:"O neto do Hokage vira discípulo de Naruto e sua primeira lição é justamente o jutsu mais ridículo e inapropriado possível.",tags:["konohamaru","sexy jutsu","discípulo","hilário"],rating:8.8,reactions:{laugh:489,dead:334,cry:67,fire:278},color:"#f97316",img:""},
+
+// ===== ONE PIECE =====
+{id:9,anime:"One Piece",title:"Luffy imitando Chopper, Sanji e Zoro",desc:"Luffy faz imitações perfeitas (para ele) dos seus nakamas e todo mundo fica irritado — menos Usopp que morre de rir!",context:"No navio, Luffy resolve imitar cada membro da tripulação. Suas imitações são terríveis mas ele acha que são geniais.",tags:["imitação","crew","hilário","luffy"],rating:9.6,reactions:{laugh:867,dead:645,cry:198,fire:512},color:"#ef4444",img:""},
+{id:10,anime:"One Piece",title:"Zoro se perdendo em linha reta",desc:"Zoro consegue se perder andando em LINHA RETA. O senso de direção dele é tão ruim que desafia a física!",context:"Sempre que o grupo se separa, Zoro vai parar no lugar mais absurdo possível, mesmo quando todos vão na mesma direção.",tags:["zoro","perdido","direção","running gag"],rating:9.7,reactions:{laugh:945,dead:723,cry:167,fire:534},color:"#ef4444",img:""},
+{id:11,anime:"One Piece",title:"Chopper se escondendo ao contrário",desc:"Chopper tenta se esconder atrás de uma parede mas fica do lado errado — o corpo inteiro aparecendo!",context:"Quando Chopper fica envergonhado com elogios, ele tenta se esconder mas sempre erra o lado, ficando totalmente exposto.",tags:["chopper","escondendo","fofo","falha"],rating:9.5,reactions:{laugh:812,dead:567,cry:423,fire:389},color:"#ef4444",img:""},
+{id:12,anime:"One Piece",title:"Sanji virando pedra ao ver mulher bonita",desc:"Sanji literalmente petrifica e sangra pelo nariz toda vez que vê uma mulher bonita. Coitado!",context:"A cada ilha nova, Sanji tem reações exageradas ao ver mulheres, girando feito tornado e sangrando litros pelo nariz.",tags:["sanji","nosebleed","mulher","petrificado"],rating:9.2,reactions:{laugh:734,dead:512,cry:89,fire:456},color:"#ef4444",img:""},
+{id:13,anime:"One Piece",title:"Luffy enfiando pauzinhos no nariz",desc:"Luffy coloca pauzinhos no nariz e na boca para fazer cara engraçada durante jantar sério. CAPITÃO!",context:"Em momentos importantes onde deveria se comportar como capitão, Luffy prefere fazer palhaçadas com comida na cara.",tags:["luffy","pauzinhos","jantar","capitão"],rating:9.0,reactions:{laugh:645,dead:478,cry:134,fire:345},color:"#ef4444",img:""},
+{id:14,anime:"One Piece",title:"Franky chorando e dizendo que não está chorando",desc:"Franky chora descontroladamente mas insiste que não está emocionado — enquanto lágrimas escorrem feito cachoeira!",context:"Franky é extremamente sentimental mas tenta manter a pose de durão, falhando miseravelmente toda vez.",tags:["franky","chorando","emocionado","mentiroso"],rating:9.1,reactions:{laugh:567,dead:445,cry:567,fire:312},color:"#ef4444",img:""},
+{id:15,anime:"One Piece",title:"Brook pedindo para ver calcinha",desc:"'Posso ver sua calcinha?' — A primeira coisa que Brook pergunta para QUALQUER mulher que conhece. Sem exceção.",context:"O esqueleto-músico pede para ver calcinha de toda mulher que encontra, levando porradas monumentais em troca.",tags:["brook","calcinha","esqueleto","piada"],rating:9.3,reactions:{laugh:789,dead:534,cry:78,fire:456},color:"#ef4444",img:""},
+{id:16,anime:"One Piece",title:"Usopp mentindo com nariz crescendo",desc:"Usopp conta mentiras tão absurdas que até ele começa a acreditar. 'Eu tenho 8.000 seguidores!'",context:"Usopp é o mentiroso profissional do bando, mas ironicamente muitas das suas mentiras acabam se tornando realidade depois.",tags:["usopp","mentira","nariz","capitão usopp"],rating:8.9,reactions:{laugh:534,dead:389,cry:112,fire:267},color:"#ef4444",img:""},
+
+// ===== DRAGON BALL =====
+{id:17,anime:"Dragon Ball",title:"Goku confundindo casamento com comida",desc:"Goku acha que casamento é um tipo de comida! Quando Chi-Chi cobra a promessa de casamento, ele não entende nada.",context:"Chi-Chi lembra Goku da promessa de casamento e ele pergunta 'Casamento? Isso é gostoso?' com total sinceridade.",tags:["goku","casamento","comida","inocente"],rating:9.8,reactions:{laugh:956,dead:734,cry:234,fire:567},color:"#f59e0b",img:""},
+{id:18,anime:"Dragon Ball",title:"Vegeta com camisa BADMAN rosa",desc:"O príncipe dos Saiyajins usando uma camisa rosa escrito 'BADMAN' e tentando manter a pose de durão!",context:"Na saga de Namek, Vegeta fica sem roupa de batalha e Bulma lhe dá uma camisa rosa. Ele usa sem questionar.",tags:["vegeta","badman","rosa","orgulho"],rating:9.9,reactions:{laugh:1023,dead:845,cry:156,fire:689},color:"#f59e0b",img:""},
+{id:19,anime:"Dragon Ball",title:"Mr. Satan roubando crédito de todo mundo",desc:"Mr. Satan leva o crédito por derrotar Cell enquanto estava desmaiado no chão. O maior cara de pau do anime!",context:"Enquanto Gohan derrota Cell numa batalha épica, Mr. Satan está apagado — mas depois alega ter vencido sozinho.",tags:["mr satan","crédito","mentiroso","cell games"],rating:9.4,reactions:{laugh:812,dead:623,cry:89,fire:534},color:"#f59e0b",img:""},
+{id:20,anime:"Dragon Ball",title:"Goku teletransportando para buscar comida",desc:"Goku usa o Teletransporte — técnica aprendida no outro mundo — para ir buscar lanche. Prioridades!",context:"A técnica de Teletransporte Instantâneo, aprendida com dificuldade extrema, é usada regularmente para buscar fast food.",tags:["goku","teletransporte","comida","prioridades"],rating:9.3,reactions:{laugh:745,dead:534,cry:112,fire:445},color:"#f59e0b",img:""},
+{id:21,anime:"Dragon Ball",title:"Piccolo aprendendo a dirigir",desc:"Piccolo — um Namekuseijin poderoso — fazendo aula de autoescola com Goku. O carro não sobreviveu!",context:"Episódio filler onde Chi-Chi obriga Piccolo e Goku a tirarem carteira de motorista. Caos e destruição total.",tags:["piccolo","dirigir","autoescola","filler"],rating:9.6,reactions:{laugh:867,dead:678,cry:345,fire:512},color:"#f59e0b",img:""},
+{id:22,anime:"Dragon Ball",title:"Vegeta no parque de diversões",desc:"Vegeta é forçado a ir ao parque de diversões com a família Briefs e fica FURIOSO em cada brinquedo!",context:"Bulma obriga Vegeta a ter um dia normal em família. Ele quase destrói a montanha-russa de raiva.",tags:["vegeta","parque","família","raiva"],rating:9.5,reactions:{laugh:789,dead:612,cry:178,fire:534},color:"#f59e0b",img:""},
+{id:23,anime:"Dragon Ball",title:"Goku esquecendo de trazer a Senzu Bean",desc:"Em momentos críticos de batalha, Goku simplesmente esquece itens essenciais e ri como se nada fosse!",context:"Com o destino do universo em jogo, Goku esquece as sementes do ermitão e dá aquele sorriso clássico coçando a cabeça.",tags:["goku","esquecido","senzu","batalha"],rating:9.0,reactions:{laugh:623,dead:445,cry:189,fire:389},color:"#f59e0b",img:""},
+{id:24,anime:"Dragon Ball",title:"Beerus provando wasabi e quase destruindo a Terra",desc:"O Deus da Destruição quase explode o planeta porque não gostou do wasabi. Comida = risco universal!",context:"Na festa de Bulma, Beerus experimenta wasabi e fica tão irritado que carrega uma bola de energia para destruir a Terra.",tags:["beerus","wasabi","destruição","comida"],rating:9.4,reactions:{laugh:756,dead:589,cry:156,fire:534},color:"#f59e0b",img:""},
+
+// ===== GINTAMA =====
+{id:25,anime:"Gintama",title:"Gintoki quebrando a quarta parede sobre o anime",desc:"Gintoki reclama diretamente para o público sobre o baixo orçamento do anime e a falta de trama!",context:"Gintoki olha para a câmera e fala 'Vocês acham que é fácil manter um anime sem história principal por 300 episódios?'",tags:["quarta parede","meta","orçamento","genial"],rating:9.9,reactions:{laugh:1045,dead:867,cry:234,fire:678},color:"#06b6d4",img:""},
+{id:26,anime:"Gintama",title:"Paródia completa de Dragon Ball Z",desc:"Gintama faz um episódio inteiro parodiando DBZ com Gintoki virando Super Saiyajin de cabelo prateado!",context:"Um arco inteiro onde os personagens recriam cenas de Dragon Ball Z de forma absurda, incluindo transformações e ki blasts falsos.",tags:["paródia","dragon ball","transformação","épico"],rating:9.8,reactions:{laugh:978,dead:756,cry:312,fire:623},color:"#06b6d4",img:""},
+{id:27,anime:"Gintama",title:"Neo Armstrong Cyclone Jet Armstrong Cannon",desc:"A turma faz um boneco de neve que parece... algo inapropriado. E todos elogiam a 'perfeição' do formato!",context:"Na competição de bonecos de neve, Gintoki cria uma forma que todos reconhecem imediatamente mas ninguém ousa nomear.",tags:["boneco neve","inapropriado","competição","lendário"],rating:9.7,reactions:{laugh:934,dead:789,cry:267,fire:612},color:"#06b6d4",img:""},
+{id:28,anime:"Gintama",title:"Episódio do banheiro — Gintoki preso sem papel",desc:"Um episódio INTEIRO sobre Gintoki preso no banheiro sem papel higiênico. 25 minutos de desespero puro!",context:"Gintoki está no banheiro público e percebe que não tem papel. O que se segue é uma saga épica de sobrevivência.",tags:["banheiro","papel","desespero","episódio inteiro"],rating:9.6,reactions:{laugh:889,dead:712,cry:345,fire:567},color:"#06b6d4",img:""},
+{id:29,anime:"Gintama",title:"Gintoki nos correios — burocracia infernal",desc:"Gintoki tenta enviar uma encomenda e enfrenta a burocracia mais absurda de todos os tempos!",context:"Um simples envio se torna um pesadelo kafkiano com formulários infinitos, senhas e funcionários robóticos.",tags:["correios","burocracia","raiva","cotidiano"],rating:9.3,reactions:{laugh:756,dead:578,cry:178,fire:445},color:"#06b6d4",img:""},
+{id:30,anime:"Gintama",title:"Kagura vomitando no carro — TODA VEZ",desc:"Kagura vomita em absolutamente todos os veículos que entra. Carro, nave, cavalo — nada está seguro!",context:"A Yato tem enjoo de movimento tão forte que transforma qualquer transporte em zona de desastre biológico.",tags:["kagura","vomitar","carro","running gag"],rating:9.2,reactions:{laugh:712,dead:534,cry:189,fire:423},color:"#06b6d4",img:""},
+{id:31,anime:"Gintama",title:"Paródia de Death Note com caderno da JUMP",desc:"Gintama faz paródia de Death Note onde quem escreve o nome no caderno tem o mangá cancelado!",context:"Gintoki encontra um caderno onde qualquer mangá escrito é cancelado da Shonen Jump. Caos editorial total.",tags:["death note","paródia","mangá","jump"],rating:9.5,reactions:{laugh:845,dead:678,cry:234,fire:556},color:"#06b6d4",img:""},
+{id:32,anime:"Gintama",title:"Shinpachi é só um par de óculos",desc:"A piada recorrente de que Shinpachi é literalmente SÓ os óculos dele. Sem os óculos ele não existe!",context:"Os personagens frequentemente apontam que 95% do Shinpachi são os óculos e 5% é o Shinpachi.",tags:["shinpachi","óculos","identidade","meta"],rating:9.4,reactions:{laugh:801,dead:623,cry:156,fire:489},color:"#06b6d4",img:""},
+
+// ===== KONOSUBA =====
+{id:33,anime:"KonoSuba",title:"Aqua chorando por ser inútil",desc:"A deusa Aqua é tão inútil que chora em posição fetal enquanto Kazuma questiona suas escolhas de vida!",context:"Aqua, literalmente uma deusa, não consegue fazer NADA direito. Sua única 'utilidade' é party tricks e chorar.",tags:["aqua","inútil","chorar","deusa"],rating:9.8,reactions:{laugh:967,dead:745,cry:423,fire:589},color:"#3b82f6",img:""},
+{id:34,anime:"KonoSuba",title:"EXPLOSION! — Megumin usa magia uma vez e desmaia",desc:"Megumin gasta TODA sua mana em uma única Explosion e cai no chão. Todo dia. Sem exceção!",context:"Megumin se recusa a aprender qualquer outra magia além de Explosion, mesmo sendo impraticável usar uma vez e desmaiar.",tags:["megumin","explosion","uma vez","desmaia"],rating:9.9,reactions:{laugh:1034,dead:823,cry:267,fire:712},color:"#3b82f6",img:""},
+{id:35,anime:"KonoSuba",title:"Kazuma usando STEAL em garotas",desc:"Kazuma usa a skill Steal e SEMPRE rouba a calcinha das garotas. SEMPRE. A habilidade mais 'útil' dele!",context:"A skill Steal de Kazuma tem uma taxa de sucesso suspeita com roupas íntimas femininas, causando constrangimento universal.",tags:["kazuma","steal","calcinha","pervertido"],rating:9.6,reactions:{laugh:889,dead:678,cry:156,fire:534},color:"#3b82f6",img:""},
+{id:36,anime:"KonoSuba",title:"Darkness querendo ser atingida pelos monstros",desc:"A crusader Darkness fica FELIZ quando monstros a atacam. Ela é a tank mais perturbadora de qualquer RPG!",context:"Darkness tem prazer em levar dano e fica desapontada quando os monstros erram os ataques nela.",tags:["darkness","masoquista","tank","perturbador"],rating:9.4,reactions:{laugh:812,dead:623,cry:178,fire:489},color:"#3b82f6",img:""},
+{id:37,anime:"KonoSuba",title:"Kazuma exigindo igualdade de gênero para dar soco",desc:"'Eu sou um defensor da igualdade! Eu dou dropkick em qualquer um!' — Kazuma, o herói que ninguém pediu.",context:"Kazuma usa 'igualdade de gênero' como desculpa para atacar oponentes femininas sem remorso algum.",tags:["kazuma","igualdade","dropkick","herói"],rating:9.5,reactions:{laugh:856,dead:667,cry:134,fire:512},color:"#3b82f6",img:""},
+{id:38,anime:"KonoSuba",title:"Grupo morrendo para sapos gigantes",desc:"O party inteiro sendo engolido por sapos gigantes de nível 1. Quatro aventureiros 'poderosos' vs sapos!",context:"Monstros do tutorial vencem o grupo inteiro. Aqua é engolida com a roupa dissolvida, Megumin desmaia após Explosion.",tags:["sapos","derrota","nível 1","vergonha"],rating:9.3,reactions:{laugh:778,dead:589,cry:245,fire:445},color:"#3b82f6",img:""},
+
+// ===== SPY X FAMILY =====
+{id:39,anime:"Spy x Family",title:"Anya lendo mentes e fazendo caras engraçadas",desc:"Anya lê os pensamentos dos pais e faz as expressões faciais mais memáveis da história do anime!",context:"Anya é telepata e suas reações ao ler mentes são a coisa mais engraçada e fofa do anime moderno.",tags:["anya","telepata","expressões","meme"],rating:9.8,reactions:{laugh:1056,dead:823,cry:345,fire:678},color:"#ec4899",img:""},
+{id:40,anime:"Spy x Family",title:"Yor cozinhando veneno disfarçado de comida",desc:"Yor Forger é assassina profissional mas não consegue cozinhar sem criar armas biológicas acidentais!",context:"A comida de Yor é tão ruim que já fez toda a família passar mal. Loid, um espião treinado, quase não sobreviveu.",tags:["yor","cozinhar","veneno","assassina"],rating:9.5,reactions:{laugh:845,dead:667,cry:189,fire:534},color:"#ec4899",img:""},
+{id:41,anime:"Spy x Family",title:"Anya: 'Waku Waku!' para absolutamente tudo",desc:"Anya fica 'Waku Waku' (empolgada) para TUDO — espionagem, perigo de morte, missões secretas. Tudo é diversão!",context:"Independente do nível de perigo, Anya trata tudo como uma grande aventura emocionante, para desespero de Loid.",tags:["anya","waku waku","empolgada","fofa"],rating:9.7,reactions:{laugh:934,dead:712,cry:456,fire:589},color:"#ec4899",img:""},
+{id:42,anime:"Spy x Family",title:"Loid fingindo ser pai normal e falhando",desc:"O maior espião do mundo não consegue agir como um pai normal em reunião escolar. Missão impossível real!",context:"Loid (Twilight) consegue infiltrar governos mas fica nervoso em reunião de pais com outros pais normais.",tags:["loid","espião","pai","escola"],rating:9.3,reactions:{laugh:756,dead:534,cry:267,fire:445},color:"#ec4899",img:""},
+{id:43,anime:"Spy x Family",title:"Bond prevendo desastres e Anya causando mais",desc:"Bond (cachorro) prevê o futuro e tenta evitar desastres, mas Anya causa mais caos tentando ajudar!",context:"O cachorro vidente e a telepata tentam salvar o dia juntos, criando o duo mais caótico e adorável possível.",tags:["bond","anya","futuro","caos"],rating:9.2,reactions:{laugh:712,dead:489,cry:334,fire:423},color:"#ec4899",img:""},
+
+// ===== ONE PUNCH MAN =====
+{id:44,anime:"One Punch Man",title:"Saitama derrotando vilão e reclamando do supermercado",desc:"Saitama destrói o vilão mais forte do universo com um soco e depois reclama que perdeu a promoção do mercado!",context:"O herói mais forte está mais preocupado com descontos de supermercado do que com ameaças universais.",tags:["saitama","mercado","promoção","indiferente"],rating:9.9,reactions:{laugh:1067,dead:845,cry:178,fire:712},color:"#f59e0b",img:""},
+{id:45,anime:"One Punch Man",title:"King tremendo de medo mas todos acham intimidador",desc:"King é o herói classe S mais fraco — sua 'aura ameaçadora' é literalmente seu coração batendo de MEDO!",context:"O 'King Engine' que aterroriza vilões é apenas o coração de King batendo porque ele está apavorado.",tags:["king","medo","engine","reputação"],rating:9.7,reactions:{laugh:934,dead:723,cry:234,fire:589},color:"#f59e0b",img:""},
+{id:46,anime:"One Punch Man",title:"Genos fazendo discurso épico enquanto Saitama janta",desc:"Genos faz monólogo dramático de 10 minutos sobre justiça e Saitama está comendo macarrão sem escutar!",context:"O discípulo dedicado Genos tenta impressionar seu mestre com filosofia profunda, mas Saitama só quer jantar em paz.",tags:["genos","discurso","saitama","macarrão"],rating:9.5,reactions:{laugh:856,dead:645,cry:156,fire:512},color:"#f59e0b",img:""},
+{id:47,anime:"One Punch Man",title:"Saitama entrando na venda de supermercado como herói",desc:"Saitama fica mais sério para pegar desconto no supermercado do que para lutar contra monstros nível Dragão!",context:"A determinação de Saitama para não perder uma liquidação é maior do que qualquer motivação heroica.",tags:["saitama","desconto","sério","prioridades"],rating:9.4,reactions:{laugh:812,dead:589,cry:134,fire:478},color:"#f59e0b",img:""},
+
+// ===== DEMON SLAYER =====
+{id:48,anime:"Demon Slayer",title:"Zenitsu gritando e chorando antes de cada luta",desc:"Zenitsu grita, chora, implora, e depois DESMAIA — e só aí começa a lutar como um deus enquanto dorme!",context:"O espadachim do trovão é covarde acordado mas invencível dormindo. Seus gritos antes de desmaiar são lendários.",tags:["zenitsu","gritando","dormindo","covarde"],rating:9.6,reactions:{laugh:889,dead:689,cry:345,fire:534},color:"#f59e0b",img:""},
+{id:49,anime:"Demon Slayer",title:"Inosuke errando todos os nomes",desc:"Inosuke chama Tanjiro de 'Monjiro', 'Tontiro', 'Gonzaburo' — QUALQUER nome menos o certo!",context:"O selvagem com cabeça de javali não consegue (ou não quer) lembrar o nome correto de ninguém.",tags:["inosuke","nomes","errado","javali"],rating:9.5,reactions:{laugh:845,dead:634,cry:189,fire:489},color:"#f59e0b",img:""},
+{id:50,anime:"Demon Slayer",title:"Zenitsu perseguindo Nezuko desesperadamente",desc:"Zenitsu se apaixona por Nezuko à primeira vista e faz declarações de amor absurdas para uma caixa!",context:"Zenitsu não sabe que Nezuko é um demônio e faz cenas românticas dramáticas enquanto ela está dentro da caixa.",tags:["zenitsu","nezuko","amor","caixa"],rating:9.3,reactions:{laugh:778,dead:567,cry:289,fire:445},color:"#f59e0b",img:""},
+{id:51,anime:"Demon Slayer",title:"Tanjiro sendo educado demais com demônios",desc:"Tanjiro pede DESCULPAS para demônios antes de cortar suas cabeças. Educação extrema!",context:"Mesmo em batalhas mortais, Tanjiro mantém a educação japonesa impecável, se curvando antes de decapitar.",tags:["tanjiro","educado","demônios","desculpa"],rating:9.2,reactions:{laugh:723,dead:534,cry:345,fire:412},color:"#f59e0b",img:""},
+
+// ===== ATTACK ON TITAN =====
+{id:52,anime:"Attack on Titan",title:"Sasha roubando batata no treinamento militar",desc:"Sasha come uma BATATA no meio da formação militar e oferece metade para o comandante. Lenda absoluta!",context:"No treinamento militar mais rígido possível, Sasha casualmente come uma batata assada na cara do instrutor.",tags:["sasha","batata","militar","lenda"],rating:9.8,reactions:{laugh:978,dead:756,cry:567,fire:623},color:"#64748b",img:""},
+{id:53,anime:"Attack on Titan",title:"Levi limpando durante apocalipse titan",desc:"Enquanto a humanidade está sendo devorada, Capitão Levi está preocupado com POEIRA nos móveis!",context:"O soldado mais forte da humanidade tem TOC de limpeza e para no meio de crises para limpar manchas.",tags:["levi","limpeza","titan","prioridades"],rating:9.6,reactions:{laugh:867,dead:667,cry:234,fire:534},color:"#64748b",img:""},
+{id:54,anime:"Attack on Titan",title:"Connie achando que um titan é sua mãe",desc:"O momento horrível e absurdo onde Connie reconhece sua mãe transformada em titan presa na casa.",context:"A mãe de Connie virou um titan que não consegue sair da casa e fica lá sorrindo. Trágico E bizarro.",tags:["connie","mãe","titan","bizarro"],rating:8.9,reactions:{laugh:534,dead:445,cry:567,fire:312},color:"#64748b",img:""},
+{id:55,anime:"Attack on Titan",title:"Jean e Eren brigando como crianças",desc:"Dois soldados da humanidade brigam por bobeira como crianças de 5 anos. Mikasa tem que separar sempre!",context:"Jean e Eren têm uma rivalidade infantil que resulta em socos, xingamentos e Mikasa arrastando Eren para longe.",tags:["jean","eren","briga","infantil"],rating:9.1,reactions:{laugh:656,dead:478,cry:134,fire:389},color:"#64748b",img:""},
+
+// ===== JUJUTSU KAISEN =====
+{id:56,anime:"Jujutsu Kaisen",title:"Gojo tirando a venda e causando desmaios",desc:"Gojo tira a venda e as pessoas ao redor literalmente DESMAIAM de tão bonito. Arrogância justificada!",context:"O feiticeiro mais forte é também o mais bonito e faz questão de lembrar todo mundo disso o tempo todo.",tags:["gojo","bonito","venda","arrogante"],rating:9.7,reactions:{laugh:934,dead:723,cry:234,fire:589},color:"#6366f1",img:""},
+{id:57,anime:"Jujutsu Kaisen",title:"Todo encontrando seu 'best friend' em 1 segundo",desc:"Todo decide que você é seu melhor amigo em 0.5 segundos e te obriga a gostar de Jennifer Lawrence!",context:"Todo tem um critério único para amizade: se você gosta de mulheres altas, você é automaticamente seu brother.",tags:["todo","best friend","jennifer","instantâneo"],rating:9.4,reactions:{laugh:812,dead:612,cry:178,fire:489},color:"#6366f1",img:""},
+{id:58,anime:"Jujutsu Kaisen",title:"Panda... literalmente sendo um panda",desc:"'Eu não sou um panda!' diz o panda que é literalmente um panda andando, falando e lutando na escola!",context:"O fato de haver um panda estudando jujutsu e ninguém questionar é o ápice da normalidade nesse universo.",tags:["panda","identidade","escola","normal"],rating:9.2,reactions:{laugh:745,dead:534,cry:267,fire:423},color:"#6366f1",img:""},
+{id:59,anime:"Jujutsu Kaisen",title:"Gojo comprando presentes ridículos de viagem",desc:"O feiticeiro mais forte do mundo volta de missões com lembrancinhas de turista ridículas para seus alunos!",context:"Gojo trata missões classe S como viagens de férias, trazendo souvenirs bregas e doces para Yuji, Megumi e Nobara.",tags:["gojo","presentes","turista","viagem"],rating:9.1,reactions:{laugh:689,dead:512,cry:178,fire:412},color:"#6366f1",img:""},
+{id:60,anime:"Jujutsu Kaisen",title:"Nobara se recusando a morrer por causa da beleza",desc:"Nobara leva golpe fatal e sua preocupação é se vai ficar com cicatriz no rosto. PRIORIDADES!",context:"Em batalhas mortais, Nobara se preocupa mais com sua aparência do que com sobrevivência real.",tags:["nobara","beleza","cicatriz","prioridades"],rating:9.3,reactions:{laugh:767,dead:578,cry:312,fire:456},color:"#6366f1",img:""},
+
+// ===== MY HERO ACADEMIA =====
+{id:61,anime:"My Hero Academia",title:"Bakugo explodindo por qualquer motivo",desc:"Bakugo resolve TUDO com explosões. Cozinhar? Explosão. Limpar? Explosão. Fazer amigos? EXPLOSÃO!",context:"O herói mais irritado do anime usa seu poder destrutivo para tarefas cotidianas porque... por que não?",tags:["bakugo","explosão","raiva","tudo"],rating:9.5,reactions:{laugh:856,dead:645,cry:178,fire:589},color:"#10b981",img:""},
+{id:62,anime:"My Hero Academia",title:"Deku chorando um rio por 5 minutos seguidos",desc:"Deku chora tanto que poderia encher uma piscina. Cada episódio tem pelo menos uma cena de lágrimas!",context:"O protagonista é tão emocional que chora ao receber elogios, ao ser motivado, ao ver outros sendo motivados...",tags:["deku","chorando","emoção","rio"],rating:9.2,reactions:{laugh:712,dead:489,cry:623,fire:389},color:"#10b981",img:""},
+{id:63,anime:"My Hero Academia",title:"Mineta sendo inconveniente nível máximo",desc:"Mineta usa QUALQUER situação para ser pervertido. Treino, batalha, emergência — ele não tem filtro!",context:"O menor herói da turma tem a maior inconveniência, conseguindo ser inapropriado em momentos de vida ou morte.",tags:["mineta","pervertido","inconveniente","constante"],rating:8.8,reactions:{laugh:623,dead:478,cry:89,fire:312},color:"#10b981",img:""},
+{id:64,anime:"My Hero Academia",title:"All Might magro tossindo sangue e sorrindo",desc:"All Might na forma magra tossindo sangue e AINDA tentando fazer pose de herói. 'I AM HERE!' murcho!",context:"O símbolo da paz na forma verdadeira é um esqueleto ambulante que tosse sangue mas insiste em dar joinha.",tags:["all might","magro","sangue","herói"],rating:9.4,reactions:{laugh:789,dead:612,cry:445,fire:467},color:"#10b981",img:""},
+
+// ===== MOB PSYCHO 100 =====
+{id:65,anime:"Mob Psycho 100",title:"Reigen blefando como o maior charlatão do anime",desc:"Reigen não tem poderes mas convence TODO MUNDO que é o maior psíquico. O golpista mais carismático!",context:"Um adulto sem qualquer poder sobrenatural comanda o garoto mais poderoso do mundo usando pura lábia.",tags:["reigen","charlatão","blefe","golpe"],rating:9.7,reactions:{laugh:912,dead:723,cry:178,fire:567},color:"#8b5cf6",img:""},
+{id:66,anime:"Mob Psycho 100",title:"Reigen usando 'Salt Splash' como ataque especial",desc:"Reigen joga SAL em fantasmas e chama de técnica secreta. E funciona... às vezes. Por pura sorte!",context:"A 'técnica especial' de Reigen é literalmente jogar sal de cozinha em espíritos. Mob acha que é legítimo.",tags:["reigen","sal","técnica","falso"],rating:9.5,reactions:{laugh:845,dead:634,cry:156,fire:489},color:"#8b5cf6",img:""},
+{id:67,anime:"Mob Psycho 100",title:"Mob achando que quer melhorar fisicamente, não psiquicamente",desc:"O psíquico mais poderoso do mundo entra pro clube de CORRIDA porque quer melhorar o corpo, não a mente!",context:"Mob ignora completamente seus poderes cósmicos e foca em correr e fazer flexões no clube de condicionamento.",tags:["mob","corrida","físico","prioridades"],rating:9.3,reactions:{laugh:756,dead:534,cry:234,fire:423},color:"#8b5cf6",img:""},
+
+// ===== SAIKI K =====
+{id:68,anime:"Saiki K.",title:"Saiki tentando ser normal com poderes de deus",desc:"Saiki pode destruir o mundo mas sua maior luta é evitar que descubram seus poderes. ANSIEDADE SOCIAL!",context:"O ser mais poderoso do universo quer apenas viver em paz, mas seus amigos excêntricos tornam impossível.",tags:["saiki","normal","poderes","ansiedade"],rating:9.6,reactions:{laugh:878,dead:667,cry:234,fire:534},color:"#f472b6",img:""},
+{id:69,anime:"Saiki K.",title:"Nendou arrastando Saiki para tudo sem querer",desc:"Nendou é TÃO denso que resiste à telepatia de Saiki. O único ser que o psíquico não consegue evitar!",context:"Nendou é tão burro que sua mente não emite pensamentos legíveis, tornando-o invisível à telepatia de Saiki.",tags:["nendou","denso","telepatia","imune"],rating:9.4,reactions:{laugh:812,dead:589,cry:178,fire:456},color:"#f472b6",img:""},
+{id:70,anime:"Saiki K.",title:"Saiki alterando a realidade para comer pudim",desc:"Saiki literalmente ALTERA A REALIDADE e o tempo para poder comer seu pudim de café favorito em paz!",context:"A sobremesa é tão importante para Saiki que ele usa poderes cósmicos apenas para garantir seu lanche.",tags:["saiki","pudim","realidade","café"],rating:9.5,reactions:{laugh:845,dead:634,cry:178,fire:489},color:"#f472b6",img:""},
+
+// ===== NICHIJOU =====
+{id:71,anime:"Nichijou",title:"Professora lutando com um veado no corredor",desc:"Uma professora do ensino médio entra em LUTA CORPORAL com um cervo dentro da escola. Cena mais épica que DBZ!",context:"Um veado entra na escola e a professora Yukko o enfrenta com movimentos dignos de anime de ação.",tags:["professora","veado","luta","épico"],rating:9.8,reactions:{laugh:967,dead:778,cry:267,fire:623},color:"#a855f7",img:""},
+{id:72,anime:"Nichijou",title:"Yukko explodindo por tirar zero na prova",desc:"Yukko tem uma reação nuclear ao ver sua nota zero. A animação vira PURA AÇÃO por causa de uma prova!",context:"Uma simples nota ruim causa uma sequência de animação tão elaborada que parece o clímax de um filme de ação.",tags:["yukko","prova","zero","reação"],rating:9.6,reactions:{laugh:878,dead:667,cry:234,fire:534},color:"#a855f7",img:""},
+{id:73,anime:"Nichijou",title:"Nano tentando esconder que é robô (e falhando)",desc:"Nano tenta desesperadamente esconder que é uma robô, mas tem uma CHAVE GIGANTE nas costas que todos veem!",context:"Uma garota robô quer ser normal mas tem uma chave enorme nas costas e lança itens aleatórios pelo pulso.",tags:["nano","robô","chave","normal"],rating:9.4,reactions:{laugh:801,dead:612,cry:289,fire:467},color:"#a855f7",img:""},
+{id:74,anime:"Nichijou",title:"Mio sururtando com seu mangá yaoi sendo descoberto",desc:"Mio entra em modo BERSERKER quando descobrem seus desenhos de mangá BL. Destruição em massa por vergonha!",context:"A garota mais calma vira uma máquina de destruição quando seus desenhos secretos são ameaçados de exposição.",tags:["mio","mangá","segredo","berserk"],rating:9.5,reactions:{laugh:845,dead:656,cry:234,fire:512},color:"#a855f7",img:""},
+
+// ===== GRAND BLUE =====
+{id:75,anime:"Grand Blue",title:"'Água' que é 96% álcool puro",desc:"No Grand Blue, toda 'água' que servem é na verdade álcool industrial. E todo mundo bebe como se fosse normal!",context:"O anime sobre mergulho onde NINGUÉM mergulha. 90% das cenas envolvem bebidas com teor alcoólico letal.",tags:["álcool","água","fake","mergulho"],rating:9.7,reactions:{laugh:934,dead:745,cry:178,fire:612},color:"#0ea5e9",img:""},
+{id:76,anime:"Grand Blue",title:"Calouros pelados como ritual de boas-vindas",desc:"Todo calouro no clube de mergulho acaba pelado, bêbado e sem memória do que aconteceu. TRADIÇÃO!",context:"O trote do clube de mergulho envolve quantidades letais de álcool e perda completa de dignidade.",tags:["calouro","pelado","trote","clube"],rating:9.5,reactions:{laugh:867,dead:678,cry:156,fire:534},color:"#0ea5e9",img:""},
+{id:77,anime:"Grand Blue",title:"Teste do isqueiro na 'água' — pega fogo!",desc:"Colocam isqueiro na 'água' que estão bebendo e ELA PEGA FOGO. É espírito de 96 graus disfarçado!",context:"Para provar que a bebida é 'água', usam um isqueiro. A bebida incendeia imediatamente. Continuam bebendo.",tags:["isqueiro","fogo","álcool","prova"],rating:9.6,reactions:{laugh:889,dead:712,cry:189,fire:589},color:"#0ea5e9",img:""},
+
+// ===== KAGUYA-SAMA =====
+{id:78,anime:"Kaguya-sama",title:"Chika Dance — a dança mais viral do anime",desc:"Chika Fujiwara dança no encerramento de forma tão fofa e aleatória que virou o ED mais assistido da história!",context:"O encerramento especial onde Chika dança sozinha foi animado quadro a quadro e viralizou mundialmente.",tags:["chika","dança","viral","encerramento"],rating:9.8,reactions:{laugh:989,dead:756,cry:289,fire:645},color:"#f43f5e",img:""},
+{id:79,anime:"Kaguya-sama",title:"Shirogane e Kaguya tentando fazer o outro confessar",desc:"DOIS GÊNIOS gastam energia cerebral de Nobel apenas para fazer o outro confessar amor primeiro. QI 200 pra nada!",context:"Cada episódio é uma batalha mental onde ambos criam planos elaborados para forçar uma confissão, falhando sempre.",tags:["shirogane","kaguya","guerra","confissão"],rating:9.6,reactions:{laugh:867,dead:645,cry:312,fire:534},color:"#f43f5e",img:""},
+{id:80,anime:"Kaguya-sama",title:"Ishigami sendo socialmente destruído toda vez",desc:"Ishigami tenta socializar e é DESTRUÍDO emocionalmente cada vez. Ele é todos nós em festas!",context:"O gamer introvertido do conselho estudantil falha espetacularmente em cada interação social que tenta.",tags:["ishigami","social","destruído","relatable"],rating:9.4,reactions:{laugh:812,dead:623,cry:445,fire:467},color:"#f43f5e",img:""},
+
+// ===== PRISON SCHOOL =====
+{id:81,anime:"Prison School",title:"Garotos espionando vestiário e sendo presos na escola",desc:"5 garotos são PRESOS dentro da escola por espionar o vestiário feminino. Presídio escolar real!",context:"A escola mais rígida do Japão tem uma prisão interna onde os alunos são punidos com trabalho forçado.",tags:["prisão","escola","espionando","punição"],rating:9.3,reactions:{laugh:789,dead:612,cry:134,fire:478},color:"#dc2626",img:""},
+{id:82,anime:"Prison School",title:"Gakuto quebrando bonecos de ação pra ajudar amigo",desc:"Gakuto DESTRÓI sua coleção de figures raros para criar uma distração. Sacrifício otaku supremo!",context:"Para ajudar no plano de fuga, Gakuto precisa quebrar suas preciosas figuras de Three Kingdoms. Ele chora por dentro.",tags:["gakuto","figures","sacrifício","otaku"],rating:9.5,reactions:{laugh:845,dead:667,cry:356,fire:512},color:"#dc2626",img:""},
+
+// ===== DAILY LIVES OF HIGH SCHOOL BOYS =====
+{id:83,anime:"Danshi Koukousei",title:"Garotos fingindo cenas de anime romântico",desc:"Três garotos do ensino médio recriam cenas de anime shoujo no rio ao pôr do sol. Cringe MÁXIMO!",context:"Com uniformes de garotas roubados, eles encenam cenas românticas de mangá shoujo no rio, até serem flagrados.",tags:["shoujo","cosplay","cringe","pôr do sol"],rating:9.6,reactions:{laugh:878,dead:689,cry:234,fire:534},color:"#84cc16",img:""},
+{id:84,anime:"Danshi Koukousei",title:"'Literary Girl' aparecendo do nada para ser dramática",desc:"Uma garota aparece no rio ao pôr do sol para fazer monólogos dramáticos. E o garoto não sabe reagir!",context:"Toda vez que um garoto senta perto do rio, Literary Girl aparece, senta ao lado e fica em silêncio dramático.",tags:["literary girl","drama","rio","silêncio"],rating:9.3,reactions:{laugh:756,dead:567,cry:189,fire:445},color:"#84cc16",img:""},
+
+// ===== ASOBI ASOBASE =====
+{id:85,anime:"Asobi Asobase",title:"Gritos aleatórios sem motivo nenhum",desc:"As três garotas gritam de forma HORRIPILANTE por motivos absolutamente triviais. Terror em anime de comédia!",context:"O anime parece fofo mas os gritos são dignos de filme de terror. A mudança de tom é absurda e hilária.",tags:["gritos","terror","comédia","aleatório"],rating:9.5,reactions:{laugh:856,dead:678,cry:189,fire:534},color:"#14b8a6",img:""},
+{id:86,anime:"Asobi Asobase",title:"Faces de horror em anime fofo",desc:"Um anime com visual super fofo que tem as expressões faciais mais PERTURBADORAS já animadas!",context:"O contraste entre o estilo de arte fofo e as expressões de horror absoluto dos personagens é surreal.",tags:["expressões","horror","fofo","contraste"],rating:9.4,reactions:{laugh:812,dead:645,cry:178,fire:489},color:"#14b8a6",img:""},
+
+// ===== GOLDEN KAMUY =====
+{id:87,anime:"Golden Kamuy",title:"Caçando animais e comendo coisas bizarras",desc:"Os personagens caçam, matam e COMEM os animais mais estranhos possíveis. Esquilo? Cérebro de veado? Normal!",context:"Golden Kamuy é essencialmente um anime de culinária extrema no Japão selvagem com receitas reais de Ainu.",tags:["caça","comida","bizarro","ainu"],rating:9.2,reactions:{laugh:723,dead:534,cry:134,fire:445},color:"#b45309",img:""},
+{id:88,anime:"Golden Kamuy",title:"'Hinna Hinna!' comendo qualquer coisa",desc:"O bordão 'Hinna Hinna' (delicioso) é dito para QUALQUER coisa comestível, não importa quão nojenta pareça!",context:"Asirpa diz 'Hinna Hinna' com genuíno prazer ao comer cérebros, olhos e partes de animais que ninguém comeria.",tags:["hinna","comida","delicioso","tudo"],rating:9.0,reactions:{laugh:678,dead:489,cry:167,fire:389},color:"#b45309",img:""},
+
+// ===== OVERLORD =====
+{id:89,anime:"Overlord",title:"Ainz fingindo que tem um plano mestre",desc:"Ainz NÃO FAZ IDEIA do que está fazendo mas seus servos acham que tudo é um plano de 5000 QI!",context:"O rei esqueleto age por impulso mas Demiurge interpreta cada ação como xadrez 4D intergaláctico.",tags:["ainz","plano","fake","gênio"],rating:9.7,reactions:{laugh:923,dead:723,cry:189,fire:567},color:"#7c3aed",img:""},
+{id:90,anime:"Overlord",title:"Albedo obcecada por Ainz de forma perturbadora",desc:"Albedo tem um santuário secreto com dakimakura do Ainz e faz declarações de amor para um esqueleto!",context:"A guardiã mais poderosa de Nazarick é completamente obcecada por um esqueleto sem órgãos reprodutivos.",tags:["albedo","obcecada","esqueleto","amor"],rating:9.3,reactions:{laugh:789,dead:612,cry:234,fire:478},color:"#7c3aed",img:""},
+
+// ===== CHAINSAW MAN =====
+{id:91,anime:"Chainsaw Man",title:"Denji querendo tocar em peitos como objetivo de vida",desc:"O protagonista luta contra demônios com um único objetivo: tocar em peitos. O sonho mais honesto do anime!",context:"Enquanto outros heróis querem salvar o mundo, Denji tem motivações... mais simples e honestas.",tags:["denji","peitos","objetivo","honesto"],rating:9.5,reactions:{laugh:867,dead:667,cry:134,fire:534},color:"#ef4444",img:""},
+{id:92,anime:"Chainsaw Man",title:"Power se achando a melhor e falhando miseravelmente",desc:"Power se autoproclama gênia em TUDO e falha espetacularmente em cada tentativa. Autoconfiança de titânio!",context:"A demônia do sangue tem ego infinito e habilidade inversamente proporcional em qualquer tarefa cotidiana.",tags:["power","ego","falha","autoconfiança"],rating:9.4,reactions:{laugh:812,dead:623,cry:178,fire:489},color:"#ef4444",img:""},
+{id:93,anime:"Chainsaw Man",title:"Power não dando descarga e culpando outros",desc:"Power se recusa a dar descarga no banheiro e ainda culpa Denji por isso. Convivência impossível!",context:"Morar com Power é um inferno doméstico — ela não limpa, não cozinha e culpa todos por sua bagunça.",tags:["power","descarga","culpa","convivência"],rating:9.2,reactions:{laugh:745,dead:534,cry:112,fire:423},color:"#ef4444",img:""},
+
+// ===== HINAMATSURI =====
+{id:94,anime:"Hinamatsuri",title:"Hina destruindo tudo com cara de tédio",desc:"Hina tem poderes telecinéticos absurdos mas usa para coisas mundanas com a maior cara de tédio possível!",context:"Uma garota com poderes de destruição em massa usa telecinese para mudar canal da TV e abrir geladeira.",tags:["hina","poderes","tédio","mundano"],rating:9.4,reactions:{laugh:812,dead:612,cry:234,fire:467},color:"#e11d48",img:""},
+{id:95,anime:"Hinamatsuri",title:"Anzu virando a garota mais esforçada do anime",desc:"Anzu vai de destruidora para a garota mais trabalhadora e gentil — e faz TODO MUNDO chorar de emoção!",context:"A menina que veio para destruir acaba aprendendo a viver com moradores de rua e se torna extremamente empática.",tags:["anzu","esforçada","emoção","crescimento"],rating:9.3,reactions:{laugh:689,dead:489,cry:567,fire:412},color:"#e11d48",img:""},
+
+// ===== SAKAMOTO DESU GA =====
+{id:96,anime:"Sakamoto",title:"Sakamoto sendo perfeito em ABSOLUTAMENTE TUDO",desc:"Sakamoto faz tudo com perfeição sobrenatural — até sentar na cadeira se torna uma arte performática!",context:"Não importa a situação — limpeza, esportes, fugir de bullies — Sakamoto transforma em algo estilosamente perfeito.",tags:["sakamoto","perfeito","estilo","cool"],rating:9.5,reactions:{laugh:856,dead:645,cry:178,fire:534},color:"#0891b2",img:""},
+{id:97,anime:"Sakamoto",title:"Sakamoto usando ventilador como se fosse brisa de filme",desc:"Sakamoto fica parado no ventilador e sua postura transforma o momento em cena de filme dramático!",context:"Uma simples brisa de ventilador se torna momento cinematográfico quando Sakamoto está envolvido.",tags:["sakamoto","ventilador","cinema","cool"],rating:9.3,reactions:{laugh:778,dead:578,cry:156,fire:489},color:"#0891b2",img:""},
+
+// ===== ISEKAI QUARTET =====
+{id:98,anime:"Isekai Quartet",title:"Todos os protagonistas isekai juntos na escola",desc:"Ainz, Kazuma, Subaru e Tanya na MESMA sala de aula. O caos crossover mais absurdo já feito!",context:"Personagens de Re:Zero, KonoSuba, Overlord e Tanya são teleportados para uma escola juntos.",tags:["crossover","isekai","escola","caos"],rating:9.4,reactions:{laugh:812,dead:623,cry:178,fire:489},color:"#d946ef",img:""},
+
+// ===== SAIKI K (mais) =====
+{id:99,anime:"Saiki K.",title:"Kaido achando que é protagonista de anime de ação",desc:"Kaido acha que tem poderes selados no braço e que organizações secretas o perseguem. Ele é 100% normal!",context:"O 'Jet-Black Wings' é um adolescente comum com síndrome de protagonista de anime que vive em fantasia.",tags:["kaido","chuunibyou","braço","delírio"],rating:9.3,reactions:{laugh:778,dead:578,cry:178,fire:445},color:"#f472b6",img:""},
+
+// ===== KONOSUBA (mais) =====
+{id:100,anime:"KonoSuba",title:"Wiz quase morrendo toda vez que Aqua aparece",desc:"Wiz é uma lich e toda vez que Aqua (deusa) se aproxima, ela começa a se purificar e quase MORRE!",context:"A amizade mais tóxica literalmente — Aqua purifica Wiz sem querer, quase a matando em cada encontro.",tags:["wiz","aqua","purificar","morte"],rating:9.2,reactions:{laugh:723,dead:534,cry:234,fire:412},color:"#3b82f6",img:""},
+
+// ===== GINTAMA (mais) =====
+{id:101,anime:"Gintama",title:"Zura ja nai, Katsura da!",desc:"Katsura CORRIGE todo mundo que o chama de Zura. Toda. Única. Vez. São centenas de vezes no anime!",context:"O terrorista mais procurado insiste em ser chamado pelo nome correto mesmo em momentos de perigo mortal.",tags:["katsura","zura","correção","running gag"],rating:9.6,reactions:{laugh:878,dead:689,cry:189,fire:534},color:"#06b6d4",img:""},
+{id:102,anime:"Gintama",title:"Elizabeth sendo humano fantasiado (talvez?)",desc:"Elizabeth é claramente um humano fantasiado de pato/pinguim mas ninguém comenta. Pernas humanas aparecem!",context:"O 'animal de estimação' de Katsura tem pernas humanas visíveis, barba por baixo e ninguém acha estranho.",tags:["elizabeth","fantasia","pernas","mistério"],rating:9.4,reactions:{laugh:812,dead:623,cry:178,fire:467},color:"#06b6d4",img:""},
+
+// ===== ONE PIECE (mais) =====
+{id:103,anime:"One Piece",title:"Buggy falhando pra cima na vida",desc:"Buggy é PÉSSIMO mas a vida conspira para torná-lo cada vez mais famoso e poderoso. Sorte infinita!",context:"O pirata palhaço mais incompetente acaba se tornando um dos mais temidos por puro acidente e mal-entendido.",tags:["buggy","sorte","falha","fama"],rating:9.5,reactions:{laugh:856,dead:667,cry:178,fire:534},color:"#ef4444",img:""},
+{id:104,anime:"One Piece",title:"Nami cobrando juros dos amigos por salvar suas vidas",desc:"Nami salva seus amigos mas COBRA JUROS depois. 'Te salvei, são 100 mil berries com 300% de juros!'",context:"A navegadora trata cada ação heroica como transação financeira, com taxas de juros abusivas para os nakamas.",tags:["nami","dinheiro","juros","negócios"],rating:9.3,reactions:{laugh:789,dead:589,cry:134,fire:456},color:"#ef4444",img:""},
+
+// ===== DRAGON BALL (mais) =====
+{id:105,anime:"Dragon Ball",title:"Yamcha na pose de morte mais memada da história",desc:"A pose de Yamcha morto no chão se tornou O MEME mais replicado de Dragon Ball. Coitado do Yamcha!",context:"Yamcha é derrotado por um Saibaman e cai em pose icônica que virou símbolo de derrota no mundo inteiro.",tags:["yamcha","pose","morto","meme"],rating:9.8,reactions:{laugh:978,dead:801,cry:345,fire:623},color:"#f59e0b",img:""},
+{id:106,anime:"Dragon Ball",title:"Krillin morrendo pela enésima vez",desc:"Krillin morre TANTAS VEZES que as Dragon Balls já têm desconto de cliente fidelidade para revivê-lo!",context:"O melhor amigo de Goku é o recordista de mortes, sendo revivido mais vezes do que qualquer personagem.",tags:["krillin","morte","reviver","recorde"],rating:9.5,reactions:{laugh:856,dead:712,cry:267,fire:512},color:"#f59e0b",img:""},
+
+// ===== NARUTO (mais) =====
+{id:107,anime:"Naruto",title:"Jiraiya espiando mulheres como 'pesquisa'",desc:"Jiraiya espiona mulheres no banho e chama de 'pesquisa para livros'. O Sannin Lendário mais pervertido!",context:"O poderoso Sannin usa seus poderes ninja para espiar termas femininas, chamando de trabalho de campo literário.",tags:["jiraiya","pesquisa","pervertido","sannin"],rating:9.3,reactions:{laugh:789,dead:578,cry:134,fire:456},color:"#f97316",img:""},
+{id:108,anime:"Naruto",title:"Shikamaru: 'Que problemático...' para TUDO",desc:"Shikamaru acha TUDO problemático — lutar, andar, pensar, respirar. O ninja mais preguiçoso da história!",context:"O gênio de QI 200+ usa toda sua inteligência para encontrar formas de fazer MENOS esforço possível.",tags:["shikamaru","problemático","preguiça","gênio"],rating:9.4,reactions:{laugh:812,dead:589,cry:156,fire:467},color:"#f97316",img:""},
+
+// ===== MISC EXTRAS =====
+{id:109,anime:"Spy x Family",title:"Anya socando o colega rico na escola",desc:"Anya dá um SOCO no colega que provocou seu amigo. A menininha telepata resolve as coisas na base do soco!",context:"Em vez de usar diplomacia como Loid queria, Anya simplesmente soca Damian na cara com toda a força.",tags:["anya","soco","escola","direto"],rating:9.5,reactions:{laugh:856,dead:645,cry:267,fire:512},color:"#ec4899",img:""},
+{id:110,anime:"One Punch Man",title:"Saitama matando o vilão no meio do discurso",desc:"Vilão fazendo discurso épico sobre dominação mundial e Saitama derrota ele com um soco antes de terminar!",context:"Vilões gastam 5 minutos explicando seus planos malignos só para Saitama finalizar com um soco no meio da frase.",tags:["saitama","discurso","interrupção","um soco"],rating:9.7,reactions:{laugh:934,dead:745,cry:134,fire:589},color:"#f59e0b",img:""},
+{id:111,anime:"Gintama",title:"Hasegawa (Madao) — o homem que perdeu TUDO",desc:"Hasegawa era executivo respeitável e agora é sem-teto com óculos escuros. A queda mais triste e hilária!",context:"MADAO (Marude Damena Ossan - Velho Totalmente Inútil) perde emprego, esposa, casa e dignidade progressivamente.",tags:["madao","sem-teto","queda","triste"],rating:9.3,reactions:{laugh:745,dead:578,cry:389,fire:423},color:"#06b6d4",img:""},
+{id:112,anime:"Demon Slayer",title:"Muzan Jackson — O vilão que parece Michael Jackson",desc:"O grande vilão de Demon Slayer se veste e anda EXATAMENTE como Michael Jackson. A internet não perdoa!",context:"Muzan Kibutsuji aparece de chapéu fedora, pele pálida e terno em pose idêntica ao Rei do Pop.",tags:["muzan","michael jackson","vilão","meme"],rating:9.6,reactions:{laugh:889,dead:712,cry:134,fire:567},color:"#f59e0b",img:""},
+
+// ===== MORE VARIETY =====
+{id:113,anime:"Mob Psycho 100",title:"Dimple tentando possuir todo mundo e falhando",desc:"O espírito Dimple tenta possuir pessoas aleatórias mas sempre escolhe os alvos errados!",context:"Dimple é um espírito maligno reduzido a mascote cômico que falha em cada tentativa de dominação.",tags:["dimple","possessão","falha","espírito"],rating:9.1,reactions:{laugh:689,dead:489,cry:156,fire:389},color:"#8b5cf6",img:""},
+{id:114,anime:"Nichijou",title:"Soldado de madeira jogando cabra pela janela",desc:"Uma cena completamente aleatória onde uma cabra é arremessada pela janela com animação de cinema!",context:"Nichijou transforma situações absurdas em cenas com qualidade de animação de filme blockbuster.",tags:["cabra","janela","aleatório","qualidade"],rating:9.4,reactions:{laugh:812,dead:634,cry:189,fire:489},color:"#a855f7",img:""},
+{id:115,anime:"Grand Blue",title:"Expressões faciais de puro terror ao acordar pelado",desc:"As expressões de choque ao acordar pelado, coberto de rabiscos, sem memória — TODA semana!",context:"O clube de mergulho tem festas tão intensas que os membros acordam em situações inexplicáveis regularmente.",tags:["expressões","pelado","terror","festa"],rating:9.5,reactions:{laugh:856,dead:667,cry:156,fire:512},color:"#0ea5e9",img:""},
+{id:116,anime:"Kaguya-sama",title:"Narrador tratando tudo como guerra épica",desc:"O narrador descreve flertes colegiais como se fossem BATALHAS MILITARES de vida ou morte!",context:"Cada interação romântica recebe narração épica digna de documentário de guerra com estratégias elaboradas.",tags:["narrador","guerra","épico","romance"],rating:9.5,reactions:{laugh:845,dead:645,cry:234,fire:512},color:"#f43f5e",img:""},
+{id:117,anime:"KonoSuba",title:"Aqua criando mais problemas do que resolve",desc:"Toda vez que Aqua tenta ajudar, a situação piora EXPONENCIALMENTE. Ela é a fonte de 99% dos problemas!",context:"A deusa da água atrai mortos-vivos, cria dívidas e causa desastres tentando ser útil.",tags:["aqua","problemas","piora","deusa"],rating:9.4,reactions:{laugh:823,dead:634,cry:234,fire:489},color:"#3b82f6",img:""},
+{id:118,anime:"Dragon Ball",title:"Goku abandonando a família para treinar",desc:"Goku deixa esposa e filhos REPETIDAMENTE para ir treinar. Pai do ano por vários anos consecutivos!",context:"Chi-Chi cria os filhos sozinha enquanto Goku está em outro planeta, dimensão ou mundo dos mortos treinando.",tags:["goku","família","treino","ausente"],rating:9.3,reactions:{laugh:756,dead:578,cry:345,fire:445},color:"#f59e0b",img:""},
+{id:119,anime:"Naruto",title:"Orochimaru lambendo TUDO de forma perturbadora",desc:"Orochimaru lambe kunais, rostos e lábios de forma que faz TODOS ficarem desconfortáveis!",context:"O vilão mais perturbador de Naruto tem uma língua de 3 metros e a usa para lamber absolutamente tudo.",tags:["orochimaru","língua","perturbador","lamber"],rating:9.1,reactions:{laugh:689,dead:556,cry:178,fire:412},color:"#f97316",img:""},
+{id:120,anime:"My Hero Academia",title:"Endeavor tentando ser bom pai e sendo péssimo",desc:"Endeavor tenta comprar amor dos filhos com comida e presentes caros. 'Isso é o que pais fazem, certo?'",context:"O herói número 1 é completamente incapaz de demonstrar afeto de forma normal, criando situações constrangedoras.",tags:["endeavor","pai","tentativa","constrangedor"],rating:9.0,reactions:{laugh:645,dead:478,cry:312,fire:378},color:"#10b981",img:""},
+];
+
+// ===== STATE =====
+let favorites = JSON.parse(localStorage.getItem('ga_favs') || '[]');
+let userReactions = JSON.parse(localStorage.getItem('ga_reacts') || '{}');
+let currentFilter = 'all';
+let searchQuery = '';
+
+// ===== GET UNIQUE ANIMES =====
+function getAnimes() {
+const map = {};
+animeDB.forEach(item => {
+if (!map[item.anime]) map[item.anime] = { count: 0, color: item.color };
+map[item.anime].count++;
+});
+return Object.entries(map).sort((a, b) => b[1].count - a[1].count);
+}
+
+// ===== ANIME EMOJIS =====
+const animeEmojis = {
+"Naruto": "🍥", "One Piece": "🏴‍☠️", "Dragon Ball": "🐉", "Gintama": "🍓",
+"KonoSuba": "💧", "Spy x Family": "🕵️", "One Punch Man": "👊", "Demon Slayer": "🔥",
+"Attack on Titan": "⚔️", "Jujutsu Kaisen": "👁️", "My Hero Academia": "🦸",
+"Mob Psycho 100": "💯", "Saiki K.": "🔮", "Nichijou": "🎲", "Grand Blue": "🍺",
+"Kaguya-sama": "❤️", "Asobi Asobase": "🎮", "Prison School": "🔒",
+"Danshi Koukousei": "👦", "Golden Kamuy": "🐻", "Overlord": "💀",
+"Chainsaw Man": "🪚", "Hinamatsuri": "🌸", "Sakamoto": "😎",
+"Isekai Quartet": "🌀"
+};
+
+// ===== INIT FILTERS =====
+function initFilters() {
+const container = document.getElementById('filtersContainer');
+const animes = getAnimes();
+let html = `<button class="filter-btn active" onclick="setFilter('all')">Todos (${animeDB.length})</button>`;
+html += `<button class="filter-btn" onclick="setFilter('favorites')">❤️ Favoritos (${favorites.length})</button>`;
+animes.forEach(([name, data]) => {
+html += `<button class="filter-btn" data-filter="${name}" onclick="setFilter('${name.replace(/'/g, "\\'")}')">${animeEmojis[name] || '📺'} ${name} (${data.count})</button>`;
+});
+container.innerHTML = html;
+}
+
+function setFilter(f) {
+currentFilter = f;
+document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+event.target.classList.add('active');
+renderCards();
+}
+
+function filterByAnime(name) {
+currentFilter = name;
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.classList.remove('active');
+if (btn.dataset.filter === name) btn.classList.add('active');
+});
+renderCards();
+document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== RENDER CARDS =====
+function renderCards() {
+const grid = document.getElementById('animeGrid');
+const sort = document.getElementById('sortSelect').value;
+let items = [...animeDB];
+
+// Filter
+if (currentFilter === 'favorites') {
+items = items.filter(i => favorites.includes(i.id));
+} else if (currentFilter !== 'all') {
+items = items.filter(i => i.anime === currentFilter);
+}
+
+// Search
+if (searchQuery) {
+const q = searchQuery.toLowerCase();
+items = items.filter(i =>
+i.title.toLowerCase().includes(q) ||
+i.anime.toLowerCase().includes(q) ||
+i.desc.toLowerCase().includes(q) ||
+i.tags.some(t => t.toLowerCase().includes(q))
+);
+}
+
+// Sort
+if (sort === 'rating') items.sort((a, b) => b.rating - a.rating);
+else if (sort === 'name') items.sort((a, b) => a.title.localeCompare(b.title));
+else if (sort === 'anime') items.sort((a, b) => a.anime.localeCompare(b.anime));
+else if (sort === 'reactions') items.sort((a, b) => (b.reactions.laugh + b.reactions.dead) - (a.reactions.laugh + a.reactions.dead));
+
+document.getElementById('resultsInfo').textContent = `Mostrando ${items.length} de ${animeDB.length} cenas`;
+
+if (items.length === 0) {
+grid.innerHTML = `<div class="no-results"><div class="emoji">😢</div><h3>Nenhuma cena encontrada</h3><p>Tente buscar por outro termo ou anime</p></div>`;
+return;
+}
+
+grid.innerHTML = items.map(item => {
+const isFav = favorites.includes(item.id);
+const totalR = item.reactions.laugh + item.reactions.dead + item.reactions.cry + item.reactions.fire;
+const userR = userReactions[item.id] || {};
+return `
+<div class="anime-card" onclick="openModal(${item.id})">
+<div class="card-media">
+<div style="position:absolute;inset:0;background:linear-gradient(135deg,${item.color}22,${item.color}44);display:flex;align-items:center;justify-content:center;font-size:80px">${animeEmojis[item.anime] || '📺'}</div>
+<div class="play-overlay"><div class="play-icon">▶</div></div>
+<div class="card-badge" style="background:${item.color}">${item.anime}</div>
+<div class="card-rating">⭐ ${item.rating}</div>
+</div>
+<div class="card-body">
+<div class="card-anime-name">${animeEmojis[item.anime] || '📺'} ${item.anime}</div>
+<div class="card-title">${item.title}</div>
+<div class="card-desc">${item.desc}</div>
+<div class="card-tags">${item.tags.slice(0, 3).map(t => `<span class="card-tag">#${t}</span>`).join('')}</div>
+<div class="card-footer">
+<div class="card-reactions">
+<button class="reaction-btn ${userR.laugh ? 'reacted' : ''}" onclick="react(event,${item.id},'laugh')" title="Morri de rir">😂 <span class="reaction-count">${item.reactions.laugh}</span></button>
+<button class="reaction-btn ${userR.dead ? 'reacted' : ''}" onclick="react(event,${item.id},'dead')" title="Tô passando mal">💀 <span class="reaction-count">${item.reactions.dead}</span></button>
+<button class="reaction-btn ${userR.fire ? 'reacted' : ''}" onclick="react(event,${item.id},'fire')" title="Muito bom">🔥 <span class="reaction-count">${item.reactions.fire}</span></button>
+</div>
+<div class="card-actions">
+<button class="action-btn ${isFav ? 'fav-active' : ''}" onclick="toggleFav(event,${item.id})" title="Favoritar">${isFav ? '❤️' : '🤍'}</button>
+<button class="action-btn" onclick="shareItem(event,${item.id})" title="Compartilhar">📤</button>
+</div>
+</div>
+</div>
+</div>`;
+}).join('');
+}
+
+// ===== MODAL =====
+function openModal(id) {
+const item = animeDB.find(i => i.id === id);
+if (!item) return;
+const modal = document.getElementById('modal');
+const userR = userReactions[item.id] || {};
+
+document.getElementById('modalMedia').innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(135deg,${item.color}33,${item.color}66);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span style="font-size:120px">${animeEmojis[item.anime] || '📺'}</span><span style="font-size:18px;color:#fff;font-weight:700;opacity:0.7">${item.anime}</span></div>`;
+
+document.getElementById('modalBody').innerHTML = `
+<div class="modal-anime">${animeEmojis[item.anime] || '📺'} ${item.anime} — ⭐ ${item.rating}/10</div>
+<h2 class="modal-title">${item.title}</h2>
+<p class="modal-desc">${item.desc}</p>
+<div class="modal-context"><h4>📖 Contexto da Cena</h4><p>${item.context}</p></div>
+<div class="modal-tags">${item.tags.map(t => `<span class="modal-tag">#${t}</span>`).join('')}</div>
+<div class="modal-reactions">
+<div class="modal-reaction ${userR.laugh ? 'active' : ''}" onclick="react(null,${item.id},'laugh');openModal(${item.id})"><span>😂</span> Morri de rir <small>${item.reactions.laugh}</small></div>
+<div class="modal-reaction ${userR.dead ? 'active' : ''}" onclick="react(null,${item.id},'dead');openModal(${item.id})"><span>💀</span> Passando mal <small>${item.reactions.dead}</small></div>
+<div class="modal-reaction ${userR.cry ? 'active' : ''}" onclick="react(null,${item.id},'cry');openModal(${item.id})"><span>😭</span> Chorando <small>${item.reactions.cry}</small></div>
+<div class="modal-reaction ${userR.fire ? 'active' : ''}" onclick="react(null,${item.id},'fire');openModal(${item.id})"><span>🔥</span> Demais <small>${item.reactions.fire}</small></div>
+</div>`;
+modal.classList.add('open');
+document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+document.getElementById('modal').classList.remove('open');
+document.body.style.overflow = '';
+}
+
+// ===== REACTIONS =====
+function react(e, id, type) {
+if (e) { e.stopPropagation(); e.preventDefault(); }
+if (!userReactions[id]) userReactions[id] = {};
+const item = animeDB.find(i => i.id === id);
+if (userReactions[id][type]) {
+userReactions[id][type] = false;
+item.reactions[type]--;
+} else {
+userReactions[id][type] = true;
+item.reactions[type]++;
+}
+localStorage.setItem('ga_reacts', JSON.stringify(userReactions));
+updateReactCount();
+renderCards();
+}
+
+// ===== FAVORITES =====
+function toggleFav(e, id) {
+e.stopPropagation();
+e.preventDefault();
+if (favorites.includes(id)) {
+favorites = favorites.filter(f => f !== id);
+showToast('Removido dos favoritos 💔');
+} else {
+favorites.push(id);
+showToast('Adicionado aos favoritos ❤️');
+}
+localStorage.setItem('ga_favs', JSON.stringify(favorites));
+document.getElementById('totalFavs').textContent = favorites.length;
+renderCards();
+}
+
+// ===== SHARE =====
+function shareItem(e, id) {
+e.stopPropagation();
+const item = animeDB.find(i => i.id === id);
+const text = `😂 ${item.title} — ${item.anime}\n${item.desc}\n\n🌐 Gomes Animes por @cybernmap`;
+if (navigator.share) {
+navigator.share({ title: item.title, text });
+} else {
+navigator.clipboard.writeText(text);
+showToast('Copiado para compartilhar! 📋');
+}
+}
+
+// ===== SEARCH =====
+document.getElementById('searchInput').addEventListener('input', function(e) {
+searchQuery = e.target.value;
+document.getElementById('clearSearch').style.display = searchQuery ? 'block' : 'none';
+renderCards();
+});
+function clearSearch() {
+document.getElementById('searchInput').value = '';
+searchQuery = '';
+document.getElementById('clearSearch').style.display = 'none';
+renderCards();
+}
+
+// ===== TOP ANIMES =====
+function renderTopAnimes() {
+const animes = getAnimes();
+const maxCount = animes[0][1].count;
+document.getElementById('topGrid').innerHTML = animes.map(([name, data]) => `
+<div class="top-card" onclick="filterByAnime('${name.replace(/'/g, "\\'")}')">
+<div class="top-emoji">${animeEmojis[name] || '📺'}</div>
+<div class="top-name">${name}</div>
+<div class="top-count">${data.count} cenas</div>
+<div class="top-bar"><div class="top-bar-fill" style="width:${(data.count / maxCount) * 100}%"></div></div>
+</div>
+`).join('');
+}
+
+// ===== NAVBAR =====
+window.addEventListener('scroll', () => {
+document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+document.getElementById('backTop').classList.toggle('show', window.scrollY > 500);
+});
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+const toast = document.getElementById('toast');
+toast.innerHTML = msg;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ===== UPDATE REACT COUNT =====
+function updateReactCount() {
+let total = 0;
+Object.values(userReactions).forEach(r => {
+Object.values(r).forEach(v => { if (v) total++; });
+});
+document.getElementById('totalReacts').textContent = total;
+}
+
+// ===== COUNTER ANIMATION =====
+function animateCounters() {
+document.querySelectorAll('.hero-counter .num').forEach(el => {
+const target = parseInt(el.dataset.count);
+let current = 0;
+const step = target / 60;
+const timer = setInterval(() => {
+current += step;
+if (current >= target) { current = target; clearInterval(timer); }
+el.textContent = Math.floor(current).toLocaleString();
+}, 16);
+});
+}
+
+// ===== FLOATING EMOJIS =====
+function createFloatingEmojis() {
+const container = document.getElementById('floatingEmojis');
+const emojis = ['😂', '🤣', '💀', '😭', '🔥', '⭐', '🍥', '🏴‍☠️', '🐉', '👊', '🔮', '💧', '🕵️', '⚔️', '🪚', '🍺'];
+for (let i = 0; i < 20; i++) {
+const span = document.createElement('span');
+span.className = 'float-emoji';
+span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+span.style.left = Math.random() * 100 + '%';
+span.style.animationDelay = Math.random() * 20 + 's';
+span.style.animationDuration = (15 + Math.random() * 15) + 's';
+span.style.fontSize = (20 + Math.random() * 24) + 'px';
+container.appendChild(span);
+}
+}
+
+// ===== FADE IN OBSERVER =====
+const fadeObserver = new IntersectionObserver(entries => {
+entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.getElementById('modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+// ===== INIT =====
+initFilters();
+renderCards();
+renderTopAnimes();
+animateCounters();
+createFloatingEmojis();
+updateReactCount();
+document.getElementById('totalFavs').textContent = favorites.length;
+</script>
+</body>
+</html>
